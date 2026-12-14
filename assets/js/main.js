@@ -71,23 +71,6 @@
 		links.first().addClass('active');
 	}
 
-	// Reveal each section once as it enters the viewport.
-	var revealElements = document.querySelectorAll('.wrapper.fade-up, .spotlights > section, .features');
-	if ('IntersectionObserver' in window) {
-		var revealObserver = new IntersectionObserver(function(entries) {
-			entries.forEach(function(entry) {
-				if (entry.isIntersecting) {
-					entry.target.classList.remove('inactive');
-					revealObserver.unobserve(entry.target);
-				}
-			});
-		}, { rootMargin: '0px 0px -10% 0px' });
-		revealElements.forEach(function(element) {
-			element.classList.add('inactive');
-			revealObserver.observe(element);
-		});
-	}
-
 	// The template uses each image as the background of its spotlight card.
 	$('.spotlights > section').each(function() {
 		var $image = $(this).find('.image'),
